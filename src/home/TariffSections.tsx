@@ -43,7 +43,7 @@ function TariffCard({ tariff, ringClass }: { tariff: Tariff; ringClass: string }
         <p className="text-lg leading-[26px] text-[#11b508]">{tariff.saving}</p>
       </div>
 
-      <CtaButton className="relative z-10" onClick={focusHeroPostcode}>
+      <CtaButton className="relative z-10" onClick={focusHeroPostcode} variant="light">
         Get started
       </CtaButton>
 
@@ -128,7 +128,7 @@ export function PriceCapSection() {
 
         <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
           <CtaButton onClick={focusHeroPostcode}>Get a quote</CtaButton>
-          <CtaButton href="#steps" variant="outline">
+          <CtaButton href="#steps">
             How this tariff works?
           </CtaButton>
         </div>

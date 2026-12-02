@@ -1245,3 +1245,92 @@
     translate: 0 0;
   }
 }
+
+/* The walking fox in the hero (src/home/HeroFoxWalk.tsx).
+   One walk across the hero, then it stands still in the bottom-right corner.
+   The picture is a strip of 8 frames, each 120 ms, so one full step cycle takes 960 ms.
+   The slide across lasts exactly (number of cycles x 960 ms), so the fox stops at the end of a whole step. */
+.fox-walk {
+  --fox-width: clamp(120px, 10.5vw, 160px);
+  --fox-end-gap: 12px;
+  --walk-cycles: 8;
+  --walk-delay: 0.8s;
+  container-type: inline-size;
+  height: calc(var(--fox-width) * 448 / 384);
+  inset-inline: 0;
+  bottom: 64px;
+  pointer-events: none;
+  position: absolute;
+}
+
+.fox-walk__body {
+  animation: fox-travel calc(var(--walk-cycles) * 960ms) linear var(--walk-delay) 1 both;
+  aspect-ratio: 384 / 448;
+  overflow: hidden;
+  width: var(--fox-width);
+  will-change: transform;
+}
+
+.fox-walk__sprite {
+  /* Walks for the whole slide, then holds frame 3 (legs together) so the fox stands still instead of freezing mid-step. */
+  animation:
+    fox-steps 960ms steps(8, end) var(--walk-delay) var(--walk-cycles),
+    fox-rest 1ms steps(1, end) calc(var(--walk-delay) + var(--walk-cycles) * 960ms) 1 forwards;
+  display: block;
+  height: 100%;
+  max-width: none;
+  width: 800%;
+}
+
+@media (min-width: 640px) {
+  .fox-walk {
+    --walk-cycles: 11;
+    /* The chat button sits in the bottom-right corner here (about 307px wide), so the fox stops just to its left. */
+    --fox-end-gap: 350px;
+    bottom: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fox-walk {
+    --walk-cycles: 14;
+  }
+}
+
+@keyframes fox-steps {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes fox-rest {
+  from,
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes fox-travel {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(calc(100cqw - 100% - var(--fox-end-gap)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fox-walk__body,
+  .fox-walk__sprite {
+    animation: none;
+  }
+
+  .fox-walk__sprite {
+    transform: translateX(-25%);
+  }
+
+  .fox-walk__body {
+    transform: translateX(calc(100cqw - 100% - var(--fox-end-gap)));
+  }
+}

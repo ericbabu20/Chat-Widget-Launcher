@@ -15,12 +15,12 @@ export function HomePage() {
       <main>
         <Hero />
         <ReviewsSection />
+        <WhyOutfoxSection />
         <TariffsSection />
         <PriceCapSection />
         <WarmHomeDiscountSection />
         <EvSection />
         <AppSection />
-        <WhyOutfoxSection />
         <CertificationsSection />
         <StepsSection />
         <AdvisorsSection />

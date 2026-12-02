@@ -67,7 +67,7 @@ export function WarmHomeDiscountSection() {
             <CtaButton external={isExternal(APPLY_URL)} href={APPLY_URL}>
               <LinkLabel url={APPLY_URL}>Apply today</LinkLabel>
             </CtaButton>
-            <CtaButton external={isExternal(INFO_URL)} href={INFO_URL} variant="outline">
+            <CtaButton external={isExternal(INFO_URL)} href={INFO_URL}>
               <LinkLabel url={INFO_URL}>Find out more</LinkLabel>
             </CtaButton>
           </div>

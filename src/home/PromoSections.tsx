@@ -64,7 +64,7 @@ export function EvSection() {
 
             <div className="flex">
               {/* White focus ring: the purple one is too faint against this dark card. */}
-              <CtaButton className="focus-visible:outline-white!" external={isExternal(EV_INFO_URL)} href={EV_INFO_URL}>
+              <CtaButton className="focus-visible:outline-white!" external={isExternal(EV_INFO_URL)} href={EV_INFO_URL} variant="light">
                 Learn more
                 {isExternal(EV_INFO_URL) ? <span className="sr-only"> (opens in a new tab)</span> : null}
               </CtaButton>

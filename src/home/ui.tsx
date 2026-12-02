@@ -88,37 +88,46 @@ export function PillButton({
 
 type CtaButtonProps = {
   children: ReactNode;
-  /** "primary" = purple gradient pill with a round arrow. "outline" = purple outlined pill. */
-  variant?: "primary" | "outline";
+  /** "dark" = Outfox Black pill, the same as the hero's "Get a quote" button. "light" = white pill, for dark cards. */
+  variant?: "dark" | "light";
   href?: string;
   onClick?: () => void;
   external?: boolean;
   className?: string;
 };
 
-const CTA_BASE =
-  "inline-flex h-14 shrink-0 items-center justify-center gap-2.5 rounded-full text-xl leading-6 font-medium whitespace-nowrap " +
-  "transition-[filter,background-color,scale] duration-200 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand max-sm:w-full";
+// The hero's button style: a pill with the label on the left and a round arrow on the right.
+export const CTA_PILL =
+  "group inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-full py-1 pr-1 pl-6 text-lg font-medium whitespace-nowrap " +
+  "transition-[background-color,scale] duration-200 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-4";
 
 const CTA_VARIANTS = {
-  // White text on the gradient is at least 7:1.
-  primary:
-    "min-w-[247px] border border-white/30 bg-[linear-gradient(179deg,#9b4cf5_3%,#7100f1_50%,#5900c2_97%)] px-[23px] text-white hover:brightness-110",
-  outline: "border border-brand px-[26px] text-brand hover:bg-white",
+  dark: "bg-ink text-white hover:bg-ink-soft focus-visible:outline-brand",
+  light: "bg-white text-ink hover:bg-[#f1e5ff] focus-visible:outline-white",
 } as const;
 
-/** The big call-to-action buttons used under section headings (56px tall, gradient or outlined). */
-export function CtaButton({ children, variant = "primary", href, onClick, external, className = "" }: CtaButtonProps) {
-  const classes = `${CTA_BASE} ${CTA_VARIANTS[variant]} ${className}`;
+const CTA_CIRCLES = {
+  dark: "bg-white text-brand",
+  light: "bg-ink text-white",
+} as const;
+
+/** The round arrow at the end of a CTA pill. */
+export function CtaArrow({ variant = "dark" }: { variant?: "dark" | "light" }) {
+  return (
+    <span className={`grid size-12 shrink-0 place-items-center rounded-full ${CTA_CIRCLES[variant]}`}>
+      <ArrowRight aria-hidden="true" className="size-5" strokeWidth={2} />
+    </span>
+  );
+}
+
+/** The big call-to-action buttons used under section headings, in the hero's style. */
+export function CtaButton({ children, variant = "dark", href, onClick, external, className = "" }: CtaButtonProps) {
+  const classes = `${CTA_PILL} ${CTA_VARIANTS[variant]} min-w-[247px] max-sm:w-full ${className}`;
   const content = (
     <>
       <span>{children}</span>
-      {variant === "primary" ? (
-        <span className="grid size-[22px] shrink-0 place-items-center rounded-full bg-white">
-          <img alt="" draggable={false} height={12} src="/assets/wf/arrow.svg" width={12} />
-        </span>
-      ) : null}
+      <CtaArrow variant={variant} />
     </>
   );
 

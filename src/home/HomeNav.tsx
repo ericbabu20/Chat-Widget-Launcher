@@ -133,21 +133,23 @@ export function HomeNav({ onGetQuote }: HomeNavProps) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-30 transition-[padding] duration-300 ease-out motion-reduce:transition-none ${
-        scrolled ? "px-4 pt-3 md:px-[60px] md:pt-[25px]" : "px-0 pt-0"
+        scrolled
+          ? "px-4 pt-3 min-[744px]:px-[60px] min-[744px]:pt-[25px]"
+          : "px-0 pt-0 min-[1281px]:px-[60px] min-[1281px]:pt-[25px]"
       }`}
       ref={rootRef}
     >
       <nav
         aria-label="Main"
         className={`relative bg-brand transition-[border-radius,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
-          scrolled ? "rounded-full shadow-[0_10px_30px_rgb(60_0_130/0.28)]" : "rounded-none"
+          scrolled ? "rounded-full shadow-[0_10px_30px_rgb(60_0_130/0.28)]" : "rounded-none min-[1281px]:rounded-full"
         }`}
       >
         <div
           className={`flex items-center justify-between gap-4 transition-[height,padding] duration-300 ease-out motion-reduce:transition-none ${
             scrolled
-              ? "h-16 pr-3 pl-5 md:h-20 md:px-[31px]"
-              : "h-16 px-6 md:h-20 md:px-10 min-[1400px]:px-[91px]"
+              ? "h-16 pr-3 pl-5 min-[744px]:h-20 min-[744px]:px-[31px]"
+              : "h-16 px-4 min-[744px]:h-20 min-[744px]:px-10 min-[1024px]:px-[72px] min-[1281px]:px-[31px]"
           }`}
         >
           <AppLink
@@ -155,10 +157,10 @@ export function HomeNav({ onGetQuote }: HomeNavProps) {
             className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             to={ROUTES.home}
           >
-            <img alt="" className="h-auto w-[140px] md:w-[165px]" height={29} src={LOGO} width={165} />
+            <img alt="" className="h-auto w-[133px] min-[1281px]:w-[165px]" height={29} src={LOGO} width={165} />
           </AppLink>
 
-          <ul className="hidden items-center gap-[18px] xl:flex">
+          <ul className="hidden items-center gap-[18px] min-[1281px]:flex">
             {MENUS.map((menu) => {
               const isOpen = openMenu === menu.label;
               const menuId = `${panelId}-${menu.label.replace(/\s+/g, "-")}`;
@@ -219,7 +221,7 @@ export function HomeNav({ onGetQuote }: HomeNavProps) {
             </li>
           </ul>
 
-          <div className="hidden items-center gap-4 xl:flex">
+          <div className="hidden items-center gap-4 min-[1281px]:flex">
             <button
               className="inline-flex h-[46px] items-center rounded-full border border-white px-[18px] text-base leading-5 font-normal text-white transition-colors duration-200 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               onClick={onGetQuote}
@@ -239,7 +241,9 @@ export function HomeNav({ onGetQuote }: HomeNavProps) {
             aria-controls={panelId}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="grid size-11 place-items-center rounded-full bg-white text-brand transition-[background-color,scale] duration-200 hover:bg-[#f1e5ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 xl:hidden"
+            className={`grid size-11 place-items-center rounded-full text-white transition-[background-color,scale] duration-200 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 min-[1281px]:hidden ${
+              scrolled ? "" : "-mr-2.5"
+            }`}
             onClick={() => {
               setOpenMenu(null);
               setMobileOpen((value) => !value);
@@ -253,7 +257,7 @@ export function HomeNav({ onGetQuote }: HomeNavProps) {
 
         {mobileOpen ? (
           <div
-            className="absolute top-full right-3 mt-2 max-h-[calc(100svh-6rem)] w-full max-w-sm overflow-y-auto rounded-2xl bg-white p-3 shadow-[0_12px_40px_rgb(0_30_40/0.18)] xl:hidden"
+            className="absolute top-full right-3 mt-2 max-h-[calc(100svh-6rem)] w-full max-w-sm overflow-y-auto rounded-2xl bg-white p-3 shadow-[0_12px_40px_rgb(0_30_40/0.18)] min-[1281px]:hidden"
             id={panelId}
           >
             {MENUS.map((menu) => (

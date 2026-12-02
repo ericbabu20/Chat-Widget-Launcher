@@ -1,12 +1,12 @@
 ﻿import { openSupportChat } from "../openChat";
 import { OPENING_HOURS, PHONE } from "./content";
-import { HEADING, INTRO } from "./ui";
+import { CTA_PILL, CtaArrow, HEADING, INTRO } from "./ui";
 
 const WF = "/assets/wf";
 
-const BUTTON_BASE =
-  "inline-flex h-14 items-center justify-center gap-2.5 rounded-full text-[17px] font-medium whitespace-nowrap transition-[background-color,scale] duration-200 " +
-  "active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none motion-reduce:active:scale-100";
+// The same hero-style pill as the other call-to-action buttons. The white icon is turned white with a filter.
+const BUTTON_CLASS = `${CTA_PILL} min-w-[247px] bg-ink text-white hover:bg-ink-soft focus-visible:outline-brand`;
+const ICON_CLASS = "brightness-0 invert";
 
 export function AdvisorsSection() {
   return (
@@ -49,21 +49,16 @@ export function AdvisorsSection() {
             </ul>
 
             <div className="flex flex-wrap items-center gap-3.5">
-              <a
-                className={`${BUTTON_BASE} border border-brand px-6 tracking-[-0.17px] text-brand hover:bg-white`}
-                href={PHONE.href}
-              >
-                <img alt="" height={20} src={`${WF}/phone.svg`} width={20} />
+              <a className={BUTTON_CLASS} href={PHONE.href}>
+                <img alt="" className={ICON_CLASS} height={20} src={`${WF}/phone.svg`} width={20} />
                 <span className="sr-only">Call us on </span>
                 {PHONE.label}
+                <CtaArrow />
               </a>
-              <button
-                className={`${BUTTON_BASE} gap-3 bg-brand px-[30px] tracking-[-0.068px] text-white hover:bg-brand-dark`}
-                onClick={openSupportChat}
-                type="button"
-              >
-                <img alt="" height={20} src={`${WF}/chat.svg`} width={20} />
+              <button className={BUTTON_CLASS} onClick={openSupportChat} type="button">
+                <img alt="" className={ICON_CLASS} height={20} src={`${WF}/chat.svg`} width={20} />
                 Chat now
+                <CtaArrow />
               </button>
             </div>
           </div>
